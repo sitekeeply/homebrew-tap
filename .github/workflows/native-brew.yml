@@ -1,0 +1,37 @@
+name: Native Homebrew installation
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  brew:
+    strategy:
+      matrix:
+        os: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_ANALYTICS: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Test the prebuilt Homebrew installation
+        env:
+          GH_TOKEN: ""
+          GITHUB_TOKEN: ""
+        run: |
+          brew tap sitekeeply/tap "$GITHUB_WORKSPACE"
+          brew trust --formula sitekeeply/tap/mail-cli
+          brew trust --cask sitekeeply/tap/xhs-cli-binary
+          brew install sitekeeply/tap/mail-cli
+          brew install --cask sitekeeply/tap/xhs-cli-binary
+          for name in mail-cli xhs-cli; do
+            exe="$(brew --prefix)/bin/$name"
+            file -L "$exe" | grep 'Mach-O'
+            env PATH="$RUNNER_TEMP" "$exe" --version
+            env PATH="$RUNNER_TEMP" "$exe" --help
+          done
+          XHS_PROFILE="$RUNNER_TEMP/xhs-profile" "$(brew --prefix)/bin/xhs-cli" self-test
