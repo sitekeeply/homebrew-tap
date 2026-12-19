@@ -1,9 +1,9 @@
 cask "xhs-cli-binary" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.0.2"
-  sha256 arm: "5cd2e45e7274fd8c7e2f52889f1c76a4245746d72b74db334fbb20e4ae4da3e6",
-         intel: "6ab722678a6f5f9b1aa545c572a88b78b0580880c7fec92b36ff35522e52bd21"
+  version "0.0.4"
+  sha256 arm: "8d6b0dfe3bff329e2fdf31ae8c5446fe0fd66658ffd7788c18905a826fff9d3a",
+         intel: "a60ec249c318c5f740b2f4c44f75675531a50c3cf5eb3f508418c31eaa9babcd"
 
   url "https://github.com/sitekeeply/xhs-cli/releases/download/#{version}/xhs-cli-v#{version}-macos-#{arch}.tar.gz"
   name "xhs-cli binary"
