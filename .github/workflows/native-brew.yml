@@ -25,11 +25,13 @@ jobs:
         run: |
           brew tap sitekeeply/tap "$GITHUB_WORKSPACE"
           brew trust --formula sitekeeply/tap/mail-cli
-          brew trust --formula sitekeeply/tap/xhs-cli-binary
-          brew install sitekeeply/tap/mail-cli sitekeeply/tap/xhs-cli-binary
+          brew trust --cask sitekeeply/tap/xhs-cli-binary
+          brew install sitekeeply/tap/mail-cli
+          brew install --cask sitekeeply/tap/xhs-cli-binary
           for name in mail-cli xhs-cli; do
             exe="$(brew --prefix)/bin/$name"
             file -L "$exe" | grep 'Mach-O'
             env PATH="$RUNNER_TEMP" "$exe" --version
             env PATH="$RUNNER_TEMP" "$exe" --help
           done
+          XHS_PROFILE="$RUNNER_TEMP/xhs-profile" "$(brew --prefix)/bin/xhs-cli" self-test
