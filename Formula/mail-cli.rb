@@ -1,17 +1,17 @@
 class MailCli < Formula
   desc "Prebuilt native mail-cli for SiteKeeply"
   homepage "https://github.com/sitekeeply/mail-cli"
-  version "0.0.1"
+  version "0.0.2"
   depends_on :macos
 
   on_arm do
-    url "https://github.com/sitekeeply/mail-cli/releases/download/0.0.1/mail-cli-v0.0.1-macos-arm64.tar.gz"
-    sha256 "f982a7c85a3269a4343b8922c4452b8b50eb45aaae3df0faefb0003db6881173"
+    url "https://github.com/sitekeeply/mail-cli/releases/download/0.0.2/mail-cli-v0.0.2-macos-arm64.tar.gz"
+    sha256 "85a25209481823da888fa4d18cbc75c55d2aba7f6e9c14bf5fee47db1ac1382a"
   end
 
   on_intel do
-    url "https://github.com/sitekeeply/mail-cli/releases/download/0.0.1/mail-cli-v0.0.1-macos-x64.tar.gz"
-    sha256 "ffe843f6155f20db4b0fa4141929ef5fb5444684b01514154eb95ebb71603650"
+    url "https://github.com/sitekeeply/mail-cli/releases/download/0.0.2/mail-cli-v0.0.2-macos-x64.tar.gz"
+    sha256 "78a3c0aa71a7ac990a081c874c9880c0682462b568fdbdc1a82fc766881d6d8a"
   end
 
   def install
